@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+  --font-mono: var(--font-geist-mono);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-ink: var(--ink);
+  --color-teal-deep: var(--teal-deep);
+  --color-paper: var(--paper);
+  --color-coral: var(--coral);
+  --color-sky: var(--sky);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --paper: #f7f4ee;
+  --ink: #142422;
+  --teal-deep: #0c3c3c;
+  --gold: #c6a15a;
+  --gold-soft: #f4ead4;
+  --coral: #1f6b5c;
+  --sky: #e4efeb;
+  --background: #fbfaf7;
+  --foreground: #142422;
+  --card: #ffffff;
+  --card-foreground: #142422;
+  --popover: #ffffff;
+  --popover-foreground: #142422;
+  --primary: #1f6b5c;
+  --primary-foreground: #ffffff;
+  --secondary: #e4efeb;
+  --secondary-foreground: #0c3c3c;
+  --muted: #f6f3ec;
+  --muted-foreground: #4d5f5a;
+  --accent: #f4ead4;
+  --accent-foreground: #6d5224;
+  --destructive: #9a4036;
+  --border: #e6e0d4;
+  --input: #ddd6c8;
+  --ring: #1f6b5c;
+  --radius: 0.9rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html:focus-within {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(900px 380px at 100% -8%, rgba(198, 161, 90, 0.2), transparent 58%),
+      radial-gradient(780px 360px at -8% 0%, rgba(31, 107, 92, 0.12), transparent 55%);
+  }
+  h1,
+  h2,
+  h3,
+  .font-heading {
+    font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+.dest-pin {
+  overflow-x: auto;
+}
+
+.review-wall {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+.review-track {
+  animation: review-up 42s linear infinite;
+}
+
+.review-track-reverse {
+  animation: review-up 52s linear infinite reverse;
+}
+
+.review-wall:hover .review-track,
+.review-wall:hover .review-track-reverse,
+.review-wall:focus-within .review-track,
+.review-wall:focus-within .review-track-reverse {
+  animation-play-state: paused;
+}
+
+@keyframes review-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-motion {
+    display: none;
+  }
+  .review-static {
+    display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .country-ribbon {
+    overflow-x: auto;
+  }
+  .country-ribbon .marquee-track {
+    padding-inline: 1rem;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
